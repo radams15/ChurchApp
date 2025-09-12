@@ -2,7 +2,7 @@ package uk.co.therhys.churchapp.Model;
 
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
+import java.util.Set;
 
 @Entity
 @Table(name="Church")
@@ -27,6 +27,9 @@ public class Church {
     @Column(name = "acny_id")
     @Getter
     private int acnyId;
+
+    @OneToMany()
+    private Set<Log> logs;
 
     public Church() {}
 

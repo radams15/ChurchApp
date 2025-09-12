@@ -1,5 +1,6 @@
 package uk.co.therhys.churchapp.Model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -18,6 +19,7 @@ public class User implements UserDetails {
     @Getter
     private String username;
 
+    @Column
     private String password;
 
     public User() {

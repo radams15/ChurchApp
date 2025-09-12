@@ -18,8 +18,6 @@ public class ChurchPageController {
     public String church(@RequestParam(name="id") long id, Model model) {
         Church church = churchRepository.findById(id);
 
-        System.out.println(church);
-
         if(church != null) {
             model.addAttribute("church", church);
             return "church";
