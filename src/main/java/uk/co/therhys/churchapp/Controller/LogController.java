@@ -4,15 +4,18 @@ package uk.co.therhys.churchapp.Controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 import uk.co.therhys.churchapp.Model.Church;
 import uk.co.therhys.churchapp.Model.Log;
+import uk.co.therhys.churchapp.Model.User;
 import uk.co.therhys.churchapp.Repository.ChurchRepository;
 import uk.co.therhys.churchapp.Repository.LogRepository;
+import uk.co.therhys.churchapp.Repository.UserRepository;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -23,6 +26,9 @@ public class LogController {
     @Autowired
     LogRepository logRepository;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @GetMapping
     public ResponseEntity<Set<Log>> getLogByChurchId(@RequestParam(name="churchId") long churchId) {
         try {
@@ -31,6 +37,23 @@ public class LogController {
             return new ResponseEntity<>(logs, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    public User currentUser(Authentication authentication) {
+        return userRepository.findByUsername(authentication.getName());
+    }
+
+    @PostMapping
+    public ModelAndView addLog(@ModelAttribute Log log, Authentication authentication) {
+        try {
+            log.setUser(currentUser(authentication));
+
+            Log savedLog = logRepository.save(log);
+
+            return new ModelAndView("redirect:/?id=" + savedLog.getChurch().getId());
+        } catch (Exception e) {
+            return new ModelAndView("redirect:/404");
         }
     }
 }

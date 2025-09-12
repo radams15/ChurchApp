@@ -2,6 +2,8 @@ package uk.co.therhys.churchapp.Model;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import lombok.Setter;
+
 import java.util.Set;
 
 @Entity
@@ -10,6 +12,7 @@ public class Church {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Getter
+    @Setter
     private Long id;
 
     @Column
@@ -28,7 +31,9 @@ public class Church {
     @Getter
     private int acnyId;
 
-    @OneToMany()
+    @OneToMany
+    @Getter
+    @Setter
     private Set<Log> logs;
 
     public Church() {}

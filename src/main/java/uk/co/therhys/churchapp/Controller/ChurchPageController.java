@@ -7,19 +7,33 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import uk.co.therhys.churchapp.Model.Church;
+import uk.co.therhys.churchapp.Model.Log;
 import uk.co.therhys.churchapp.Repository.ChurchRepository;
+import uk.co.therhys.churchapp.Repository.LogRepository;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
 
 @Controller
 public class ChurchPageController {
     @Autowired
     ChurchRepository churchRepository;
 
+    @Autowired
+    private LogRepository logRepository;
+
     @GetMapping("/")
     public String church(@RequestParam(name="id") long id, Model model) {
         Church church = churchRepository.findById(id);
 
         if(church != null) {
+            church.setLogs(logRepository.findByChurchId(church.getId()));
+
             model.addAttribute("church", church);
+
+            Log log = new Log("", LocalDateTime.now(), church, null);
+            model.addAttribute("log", log);
             return "church";
         } else {
             return "404";

@@ -1,15 +1,13 @@
 package uk.co.therhys.churchapp.Model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name="AppUser")
@@ -21,6 +19,9 @@ public class User implements UserDetails {
 
     @Column
     private String password;
+
+    @OneToMany
+    private Set<Log> logs;
 
     public User() {
 
