@@ -3,6 +3,7 @@ package uk.co.therhys.churchapp.Model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Fetch;
 
 import java.util.Set;
 
@@ -31,10 +32,10 @@ public class Church {
     @Getter
     private int acnyId;
 
-    @OneToMany
-    @Getter
-    @Setter
-    private Set<Log> logs;
+//    @OneToMany
+//    @Getter
+//    @Setter
+//    private Set<Log> logs;
 
     public Church() {}
 

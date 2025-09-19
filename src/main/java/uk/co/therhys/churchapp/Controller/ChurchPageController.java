@@ -14,6 +14,8 @@ import uk.co.therhys.churchapp.Repository.LogRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
+import java.util.Set;
 
 @Controller
 public class ChurchPageController {
@@ -23,14 +25,15 @@ public class ChurchPageController {
     @Autowired
     private LogRepository logRepository;
 
-    @GetMapping("/")
+    @GetMapping("/church")
     public String church(@RequestParam(name="id") long id, Model model) {
         Church church = churchRepository.findById(id);
 
         if(church != null) {
-            church.setLogs(logRepository.findByChurchId(church.getId()));
+            Set<Log> logs = logRepository.findByChurchId(church.getId());
 
             model.addAttribute("church", church);
+            model.addAttribute("logs", logs);
 
             Log log = new Log("", LocalDateTime.now(), church, null);
             model.addAttribute("log", log);
@@ -38,5 +41,10 @@ public class ChurchPageController {
         } else {
             return "404";
         }
+    }
+
+    @GetMapping("/")
+    public String allChurches(Model model) {
+        return "allChurches";
     }
 }

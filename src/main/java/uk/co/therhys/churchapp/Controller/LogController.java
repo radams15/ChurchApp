@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Set;
 
 @RestController
-@RequestMapping("/log")
+@RequestMapping("/api/log")
 public class LogController {
 
     @Autowired
