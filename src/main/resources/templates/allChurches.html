@@ -1,65 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      th:replace="~{layout :: layout(title=~{::title/text()},
+                    content=~{::#content}, pageScripts=~{::#pageScripts}, headScripts=~{::#headScripts})}">
 <head>
-    <meta charset="UTF-8">
     <title>All churches</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-          crossorigin=""/>
+    <th:block id="headScripts">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+              integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+              crossorigin=""/>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-            crossorigin=""></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+                integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+                crossorigin=""></script>
 
 
-    <link rel="stylesheet" href="/js/MarkerCluster.css"/>
-    <link rel="stylesheet" href="/js/MarkerCluster.Default.css"/>
-    <script src="/js/leaflet.markercluster.js"></script>
+        <link rel="stylesheet" href="/js/MarkerCluster.css"/>
+        <link rel="stylesheet" href="/js/MarkerCluster.Default.css"/>
+        <script src="/js/leaflet.markercluster.js"></script>
 
-    <style>
-        #map { height: 1000px; }
-    </style>
+        <style>
+            #map { height: 1000px; }
+        </style>
+    </th:block>
 </head>
 <body>
 
-<h1> All churches </h1>
+<div id="content">
+    <h1> All churches </h1>
+    <div id="map"></div>
+</div>
 
+<th:block id="pageScripts">
+    <script lang="js">
+        var map = L.map('map');
+        var markers = L.markerClusterGroup();
 
-<div id="map"></div>
+        function getAllChurches() {
+            fetch("/api/church").then((resp) => {
+                resp.json().then((churches) => {
+                    churches.forEach(church => {
+                        var marker = L.marker([church.lat, church.lon], {
+                            title: church.name
+                        });
 
-<script lang="js">
-    var map = L.map('map');
-    var markers = L.markerClusterGroup();
+                        marker.bindPopup(`<h1><a href="/church/by-id?id=${church.id}">${church.name}</a></h1>`).openPopup();
 
-    function getAllChurches() {
-        fetch("/api/church").then((resp) => {
-            resp.json().then((churches) => {
-                churches.forEach(church => {
-                    var marker = L.marker([church.lat, church.lon], {
-                        title: church.name
-                    });
-
-                    marker.bindPopup(`<h1><a href="/church/by-id?id=${church.id}">${church.name}</a></h1>`).openPopup();
-
-                    markers.addLayer(marker);
+                        markers.addLayer(marker);
+                    })
                 })
             })
-        })
-    }
+        }
 
 
-    map.setView([51.505, -0.09], 13);
+        map.setView([51.505, -0.09], 13);
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
 
-    getAllChurches();
-    map.addLayer(markers);
+        getAllChurches();
+        map.addLayer(markers);
 
-</script>
+    </script>
+</th:block>
 
 </body>
 </html>

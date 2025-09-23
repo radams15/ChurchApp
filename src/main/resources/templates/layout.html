@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
-      th:fragment="layout (title, content, pageScripts)" >
+      th:fragment="layout (title, headScripts, content, pageScripts)" >
 
 <head>
     <meta charset="utf-8"/>
@@ -12,6 +12,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
     <script src="http://localhost:35729/livereload.js"></script> <!-- todo: remove in prod -->
+
+    <th:block th:replace="${headScripts}">
+    </th:block>
 </head>
 
 <body>
