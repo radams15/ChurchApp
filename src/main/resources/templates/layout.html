@@ -37,14 +37,16 @@
                 </li>
             </ul>
 
-            <nav class="navbar bg-body-tertiary">
-                <div class="container-fluid">
-                    <form class="d-flex" role="search" method="get" th:action="@{/church/search}">
-                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" th:name="q"/>
-                        <button class="btn btn-outline-success" type="submit">Search</button>
-                    </form>
-                </div>
-            </nav>
+            <form class="d-flex" role="search" method="get" th:action="@{/church/search}">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" th:name="q"/>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+
+            <ul class="navbar-nav 2">
+                <li class="nav-item">
+                    <a class="nav-link"  th:href="@{/user/logs}">My Logs</a>
+                </li>
+            </ul>
         </div>
     </div>
 </nav>
