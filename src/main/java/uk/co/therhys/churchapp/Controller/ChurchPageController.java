@@ -11,6 +11,7 @@ import uk.co.therhys.churchapp.Model.Log;
 import uk.co.therhys.churchapp.Repository.ChurchRepository;
 import uk.co.therhys.churchapp.Repository.LogRepository;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
@@ -35,7 +36,7 @@ public class ChurchPageController {
             model.addAttribute("church", church);
             model.addAttribute("logs", logs);
 
-            Log log = new Log("", LocalDateTime.now(), church, null);
+            Log log = new Log("", Date.from(Instant.now()), church, null);
             model.addAttribute("log", log);
             return "church";
         } else {

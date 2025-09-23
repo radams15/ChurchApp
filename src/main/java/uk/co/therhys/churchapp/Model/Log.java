@@ -31,7 +31,8 @@ public class Log {
     @Column
     @Getter
     @Setter
-    private LocalDateTime date;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date date;
 
     @Getter
     @ManyToOne
@@ -49,7 +50,7 @@ public class Log {
 
     }
 
-    public Log(String message, LocalDateTime date, Church church, User user) {
+    public Log(String message, Date date, Church church, User user) {
         this.message = message;
         this.date = date;
         this.church = church;
