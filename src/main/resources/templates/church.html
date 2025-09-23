@@ -8,7 +8,9 @@
 </head>
 <body>
 <div id="content">
-    <h1 th:text="|${church}|"></h1>
+    <h1 th:text="|${church.getName()}|"></h1>
+
+    <a th:href="@{https://www.achurchnearyou.com/church/{id}(id=${church.getAcnyId()})}">ACNY</a>
 
     <form th:action="@{/api/log}" th:object="${log}" method="post">
         <p>Message: <input type="text" th:field="*{message}" /></p>
@@ -17,12 +19,14 @@
         <p><input type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
     </form>
 
-    <ul th:each="log : ${logs}">
-        <li>
-            <p th:text="|${log.getUser().getUsername()}|">:</p>
-            <p th:text="|${log.getMessage()}|"></p>
-        </li>
-    </ul>
+    <div id="logList">
+        <ul th:each="log : ${logs}">
+            <li>
+                <p th:text="|${log.getUser().getUsername()}|">:</p>
+                <p th:text="|${log.getMessage()}|"></p>
+            </li>
+        </ul>
+    </div>
 </div>
 </body>
 </html>
