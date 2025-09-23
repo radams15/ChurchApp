@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import uk.co.therhys.churchapp.Model.Church;
 import uk.co.therhys.churchapp.Model.Log;
@@ -21,6 +22,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Controller
+@RequestMapping("/church")
 public class ChurchPageController {
     @Autowired
     ChurchRepository churchRepository;
@@ -28,13 +30,12 @@ public class ChurchPageController {
     @Autowired
     private LogRepository logRepository;
 
-    @GetMapping("/church/by-id")
+    @GetMapping("by-id")
     public String church(@RequestParam(name="id") long id, Model model) {
         Church church = churchRepository.findById(id);
 
         if(church != null) {
-            List<Log> logs = logRepository.findByChurchId(church.getId());
-            logs = logs
+            List<Log> logs = logRepository.findByChurchId(church.getId())
                     .stream()
                     .sorted(Comparator.comparing(Log::getDate))
                     .collect(Collectors.toList())
@@ -51,7 +52,7 @@ public class ChurchPageController {
         }
     }
 
-    @GetMapping("/church/search")
+    @GetMapping("search")
     public String search(@RequestParam(name="q") String query, Model model) {
         List<Church> churches = churchRepository.findByNameStartingWith(query);
 
@@ -60,13 +61,8 @@ public class ChurchPageController {
         return "churchSearch";
     }
 
-    @GetMapping("/church")
+    @GetMapping
     public String allChurches() {
         return "allChurches";
-    }
-
-    @GetMapping
-    public String home() {
-        return "index";
     }
 }

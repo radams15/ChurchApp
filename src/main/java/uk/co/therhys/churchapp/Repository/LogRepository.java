@@ -9,4 +9,5 @@ import java.util.Set;
 public interface LogRepository extends JpaRepository<Log, Long> {
     Log findById(long id);
     List<Log> findByChurchId(long id);
+    List<Log> findByUserUsername(String userName);
 }

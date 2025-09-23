@@ -20,8 +20,8 @@ public class User implements UserDetails {
     @Column
     private String password;
 
-    @OneToMany
-    private Set<Log> logs;
+//    @OneToMany
+//    private Set<Log> logs;
 
     public User() {
 

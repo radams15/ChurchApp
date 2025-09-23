@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      th:replace="~{layout :: layout(title=~{::title/text()},
+                    content=~{::#content}, pageScripts=~{}, headScripts=~{})}">
+<head>
+    <title>My Logs</title>
+</head>
+<body>
+<div id="content">
+    <h1>My Logs</h1>
+
+    <div id="logList">
+        <ul th:each="log : ${logs}">
+            <li>
+                <p th:text="|${log.getChurch().getName()}|">:</p>
+                <p th:text="|${log.getMessage()}|"></p>
+                <p th:text="${#dates.format(log.getDate(), 'dd-MM-yyyy')}"></p>
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
