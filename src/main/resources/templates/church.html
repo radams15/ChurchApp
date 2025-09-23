@@ -10,23 +10,37 @@
 <div id="content">
     <h1 th:text="|${church.getName()}|"></h1>
 
-    <a th:href="@{https://www.achurchnearyou.com/church/{id}(id=${church.getAcnyId()})}">A Church Near You</a>
+    <div class='row'>
+        <div class='column'>
+            <div>
+                <a th:href="@{https://www.achurchnearyou.com/church/{id}(id=${church.getAcnyId()})}">A Church Near You</a>
+            </div>
+        </div>
+        <div class='column'>
+            <div>
 
-    <form th:action="@{/api/log}" th:object="${log}" method="post">
-        <p>Message: <input type="text" th:field="*{message}" /></p>
-        <p>Date: <input type="date" th:field="*{date}" /></p>
-        <input type="hidden" th:field="*{church.id}" />
-        <p><input type="submit" value="Post" /></p>
-    </form>
 
-    <div id="logList">
-        <ul th:each="log : ${logs}">
-            <li>
-                <p th:text="|${log.getUser().getUsername()}|">:</p>
-                <p th:text="|${log.getMessage()}|"></p>
-                <p th:text="${#dates.format(log.getDate(), 'dd-MM-yyyy')}"></p>
-            </li>
-        </ul>
+                    <form th:action="@{/api/log}" th:object="${log}" method="post">
+                        <fieldset>
+                            <legend>Submit a New Log</legend>
+                            <p>Message: <input type="text" th:field="*{message}" /></p>
+                            <p>Date: <input type="date" th:field="*{date}" /></p>
+                            <input type="hidden" th:field="*{church.id}" />
+                            <p><input type="submit" value="Post" /></p>
+                        </fieldset>
+                    </form>
+
+                <div id="logList">
+                    <ul th:each="log : ${logs}">
+                        <li>
+                            <p th:text="|${log.getUser().getUsername()}|">:</p>
+                            <p th:text="|${log.getMessage()}|"></p>
+                            <p th:text="${#dates.format(log.getDate(), 'dd-MM-yyyy')}"></p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 </body>

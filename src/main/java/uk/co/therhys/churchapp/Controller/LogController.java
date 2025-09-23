@@ -51,7 +51,7 @@ public class LogController {
 
             Log savedLog = logRepository.save(log);
 
-            return new ModelAndView("redirect:/?id=" + savedLog.getChurch().getId());
+            return new ModelAndView("redirect:/church/by-id?id=" + savedLog.getChurch().getId());
         } catch (Exception e) {
             return new ModelAndView("redirect:/404");
         }

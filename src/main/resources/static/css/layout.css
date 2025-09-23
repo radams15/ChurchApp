@@ -1,0 +1,23 @@
+.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    flex: 1;
+}
+
+legend {
+    background-color: black;
+    color: white;
+    padding: 3px 6px;
+}
+
+input {
+    margin: 0.4rem;
+}
