@@ -40,7 +40,7 @@
                         title: church.name
                     });
 
-                    marker.bindPopup(`<h1><a href="/church?id=${church.id}" target="_blank">${church.name}</a></h1>`).openPopup();
+                    marker.bindPopup(`<h1><a href="/church/by-id?id=${church.id}">${church.name}</a></h1>`).openPopup();
 
                     markers.addLayer(marker);
                 })

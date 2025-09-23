@@ -25,7 +25,7 @@ public class ChurchPageController {
     @Autowired
     private LogRepository logRepository;
 
-    @GetMapping("/church")
+    @GetMapping("/church/by-id")
     public String church(@RequestParam(name="id") long id, Model model) {
         Church church = churchRepository.findById(id);
 
@@ -43,8 +43,22 @@ public class ChurchPageController {
         }
     }
 
-    @GetMapping("/")
+    @GetMapping("/church/search")
+    public String search(@RequestParam(name="q") String query, Model model) {
+        List<Church> churches = churchRepository.findByNameStartingWith(query);
+
+        model.addAttribute("churches", churches);
+
+        return "churchSearch";
+    }
+
+    @GetMapping("/church")
     public String allChurches(Model model) {
         return "allChurches";
+    }
+
+    @GetMapping
+    public String home() {
+        return "index";
     }
 }

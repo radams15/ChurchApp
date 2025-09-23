@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      th:replace="~{layout :: layout(title=~{::title/text()},
+                    content=~{::#content}, pageScripts=~{})}">
+<head>
+    <title>Church</title>
+</head>
+<body>
+<div id="content">
+    <h1>Search Results</h1>
+
+    <ul th:each="church : ${churches}">
+        <li>
+            <p th:text="|${church.getName()}|">:</p>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
