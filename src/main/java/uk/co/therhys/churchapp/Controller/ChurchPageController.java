@@ -14,9 +14,11 @@ import uk.co.therhys.churchapp.Repository.LogRepository;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Controller
 public class ChurchPageController {
@@ -31,7 +33,12 @@ public class ChurchPageController {
         Church church = churchRepository.findById(id);
 
         if(church != null) {
-            Set<Log> logs = logRepository.findByChurchId(church.getId());
+            List<Log> logs = logRepository.findByChurchId(church.getId());
+            logs = logs
+                    .stream()
+                    .sorted(Comparator.comparing(Log::getDate))
+                    .collect(Collectors.toList())
+                    .reversed();
 
             model.addAttribute("church", church);
             model.addAttribute("logs", logs);

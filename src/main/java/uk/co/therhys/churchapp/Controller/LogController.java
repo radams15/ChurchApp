@@ -30,9 +30,9 @@ public class LogController {
     private UserRepository userRepository;
 
     @GetMapping
-    public ResponseEntity<Set<Log>> getLogByChurchId(@RequestParam(name="churchId") long churchId) {
+    public ResponseEntity<List<Log>> getLogByChurchId(@RequestParam(name="churchId") long churchId) {
         try {
-            Set<Log> logs = logRepository.findByChurchId(churchId);
+            List<Log> logs = logRepository.findByChurchId(churchId);
 
             return new ResponseEntity<>(logs, HttpStatus.OK);
         } catch (Exception e) {
