@@ -12,7 +12,7 @@
 
     <ul th:each="church : ${churches}">
         <li>
-            <p th:text="|${church.getName()}|">:</p>
+            <a th:text="|${church.getName()}|" th:href="@{/church/by-id(id=${church.getId()})}"></a>
         </li>
     </ul>
 </div>

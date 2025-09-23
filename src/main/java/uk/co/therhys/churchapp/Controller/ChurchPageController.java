@@ -53,7 +53,7 @@ public class ChurchPageController {
     }
 
     @GetMapping("/church")
-    public String allChurches(Model model) {
+    public String allChurches() {
         return "allChurches";
     }
 
