@@ -13,9 +13,13 @@
     <div id="logList">
         <ul th:each="log : ${logs}">
             <li>
-                <p th:text="|${log.getChurch().getName()}|">:</p>
+                <a th:text="|${log.getChurch().getName()}|" th:href="@{/church/by-id(id=${log.getChurch().getId()})}">:</a>
                 <p th:text="|${log.getMessage()}|"></p>
                 <p th:text="${#dates.format(log.getDate(), 'dd-MM-yyyy')}"></p>
+
+<!--                <form th:action="@{/log/delete(id=${log.getId()})}" method="post">-->
+<!--                    <input type="submit" value="DELETE">-->
+<!--                </form>-->
             </li>
         </ul>
     </div>
