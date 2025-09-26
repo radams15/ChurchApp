@@ -17,9 +17,10 @@
                 <p th:text="|${log.getMessage()}|"></p>
                 <p th:text="${#dates.format(log.getDate(), 'dd-MM-yyyy')}"></p>
 
-<!--                <form th:action="@{/log/delete(id=${log.getId()})}" method="post">-->
-<!--                    <input type="submit" value="DELETE">-->
-<!--                </form>-->
+                <form th:action="@{/api/log/delete(id=${log.getId()})}" method="post">
+                    <input type="hidden" name="from" value="/user/logs">
+                    <input type="submit" value="DELETE">
+                </form>
             </li>
         </ul>
     </div>

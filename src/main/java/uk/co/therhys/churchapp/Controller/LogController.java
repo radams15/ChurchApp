@@ -56,4 +56,19 @@ public class LogController {
             return new ModelAndView("redirect:/404");
         }
     }
+
+    @PostMapping("delete")
+    public ModelAndView deleteLog(@RequestParam(name="id") Long logId, @RequestParam(name="from") String fromAddr, Authentication authentication) {
+        try {
+            Log log = logRepository.findById(logId).orElseThrow();
+
+            if(log.getUser().getUsername().equals(currentUser(authentication).getUsername())) {
+                logRepository.deleteById(logId);
+                return new ModelAndView("redirect:" + fromAddr);
+            }
+            return new ModelAndView("error");
+        } catch (Exception e) {
+            return new ModelAndView("redirect:/404");
+        }
+    }
 }
