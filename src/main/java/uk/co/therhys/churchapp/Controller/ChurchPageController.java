@@ -65,4 +65,9 @@ public class ChurchPageController {
     public String allChurches() {
         return "allChurches";
     }
+
+    @GetMapping("my")
+    public String myChurches() {
+        return "myChurches";
+    }
 }
