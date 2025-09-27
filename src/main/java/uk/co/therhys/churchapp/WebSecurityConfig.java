@@ -63,12 +63,12 @@ public class WebSecurityConfig {
         http
                 .authorizeHttpRequests((requests) -> requests
                         .requestMatchers("/").permitAll()
+                        .requestMatchers("/css/**", "/js/**").permitAll()
                         .requestMatchers("/admin/**").hasAnyRole("ADMINISTRATOR")
                         .anyRequest().authenticated()
                 )
                 .formLogin((form) -> form
                         .loginPage("/login").permitAll()
-                        .defaultSuccessUrl("/")
                 )
                 .logout(LogoutConfigurer::permitAll)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))

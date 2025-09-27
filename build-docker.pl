@@ -13,6 +13,6 @@ if($pom =~ /^    <version>(.*?)<\/version>/m) {
     print STDERR "Building v$1\n";
 
     system("podman build -t quay.io/radams15/churchapp:$ver -t quay.io/radams15/churchapp:latest -t churchapp .");
-    system("podman push quay.io/radams15/churchapp:$ver")
-    system("podman push quay.io/radams15/churchapp:latest")
+    system("podman push quay.io/radams15/churchapp:$ver");
+    system("podman push quay.io/radams15/churchapp:latest");
 }
