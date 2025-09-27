@@ -24,8 +24,8 @@ public class UserService implements UserDetailsService {
         return user;
     }
 
-    public String create(String username, String password) {
-        User user = new User(username, password);
+    public String create(String username, String password, String role) {
+        User user = new User(username, password, role);
 
         userRepository.save(user);
 

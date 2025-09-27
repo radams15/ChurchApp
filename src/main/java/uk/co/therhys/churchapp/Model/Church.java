@@ -46,6 +46,10 @@ public class Church {
         this.acnyId = acnyId;
     }
 
+    public Church(String name, double lat, double lon) {
+        this(name, lat, lon, 0);
+    }
+
     @Override
     public String toString() {
         return String.format("Church[%d, %s, %f, %f, %d]", id, name, lat, lon, acnyId);
