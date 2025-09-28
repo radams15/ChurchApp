@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
-      th:fragment="layout (title, headScripts, content, pageScripts)" >
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      th:fragment="layout (title, headScripts, content, pageScripts)">
 
 <head>
     <meta charset="utf-8"/>
@@ -42,15 +43,33 @@
             </form>
 
             <ul class="navbar-nav 2">
-                <li class="nav-item">
-                    <a class="nav-link"  th:href="@{/user/logs}">My Logs</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link"  th:href="@{/church/my}">My Churches</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link"  th:href="@{/logout}">Logout</a>
-                </li>
+                <div sec:authorize="isAuthenticated()">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                My Account
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><a class="nav-link"  th:href="@{/user/logs}">Logs</a></a></li>
+                                <li><a class="dropdown-item" href="#"><a class="nav-link"  th:href="@{/church/my}">Map</a></a></li>
+                                <li><a class="dropdown-item" href="#"><a class="nav-link"  th:href="@{/logout}">Logout</a></a></li>
+                            </ul>
+                        </li>
+                        <div sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Admin
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#"><a class="nav-link"  th:href="@{/admin/church/add}">Add Church</a></a></li>
+                                </ul>
+                            </li>
+                        </div>
+                </div>
+                <div sec:authorize="isAnonymous()">
+                    <li class="nav-item">
+                        <a class="nav-link"  th:href="@{/login}">Login</a>
+                    </li>
+                </div>
             </ul>
         </div>
     </div>
