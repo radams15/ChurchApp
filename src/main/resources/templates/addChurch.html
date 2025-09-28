@@ -36,16 +36,42 @@
     <script lang="js">
         var map = L.map('map');
 
+        function addChurchForm(id) {
+            let name = document.getElementById(`form-${id}-name`).value;
+            let lat = document.getElementById(`form-${id}-lat`).value;
+            let lon = document.getElementById(`form-${id}-lon`).value;
+
+            fetch('/api/church/add', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    name: name,
+                    lat: lat,
+                    lon: lon
+                })
+            }).then((res) => {
+                res.json().then((church) => {
+                    addChurchPoint(church.name, church.lat, church.lon, church.id);
+                })
+            }).catch((reason) => {
+                alert(reason);
+            });
+
+            map.closePopup();
+        }
+
+
         map.on('contextmenu',(e) => {
+            let randId = (Math.random() + 1).toString(36).substring(7);
+
             L.popup()
                 .setLatLng(e.latlng)
                 .setContent(`
 <p>${e.latlng}</p>
-<form action="/admin/church/add" method="post">
-<input type="text" name="name">
-<input type="hidden" name="lat" value="${e.latlng.lat}">
-<input type="hidden" name="lon" value="${e.latlng.lng}">
-<input type="submit" value="add">
+<form id="form-${randId}">
+<input type="text" id="form-${randId}-name" name="name">
+<input type="hidden" id="form-${randId}-lat" name="lat" value="${e.latlng.lat}">
+<input type="hidden" id="form-${randId}-lon" name="lon" value="${e.latlng.lng}">
+<button type="button" onclick="addChurchForm('${randId}')">Add</button>
 </form>`)
                 .addTo(map)
                 .openOn(map);
@@ -53,17 +79,21 @@
 
         var markers = L.markerClusterGroup();
 
+        function addChurchPoint(name, lat, lon, id) {
+            var marker = L.marker([lat, lon], {
+                title: name
+            });
+
+            marker.bindPopup(`<h1><a href="/church/by-id?id=${id}">${name}</a></h1>`).openPopup();
+
+            markers.addLayer(marker);
+        }
+
         function getAllChurches() {
             fetch("/api/church").then((resp) => {
                 resp.json().then((churches) => {
                     churches.forEach(church => {
-                        var marker = L.marker([church.lat, church.lon], {
-                            title: church.name
-                        });
-
-                        marker.bindPopup(`<h1><a href="/church/by-id?id=${church.id}">${church.name}</a></h1>`).openPopup();
-
-                        markers.addLayer(marker);
+                        addChurchPoint(church.name, church.lat, church.lon, church.id);
                     })
                 })
             })

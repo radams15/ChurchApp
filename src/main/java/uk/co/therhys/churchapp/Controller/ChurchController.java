@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import uk.co.therhys.churchapp.Model.Church;
@@ -102,6 +103,25 @@ public class ChurchController {
             return new ResponseEntity<>(churches, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PreAuthorize("hasAnyRole('ADMINISTRATOR')")
+    @PostMapping("/add")
+    public ResponseEntity<Church> addChurch(
+            @RequestParam(name = "name") String name,
+            @RequestParam(name = "lat") Double lat,
+            @RequestParam(name = "lon") Double lon,
+            Authentication authentication
+    ) {
+        try {
+            System.out.println(authentication.getAuthorities());
+
+            Church newChurch = churchRepository.save(new Church(name, lat, lon));
+
+            return new ResponseEntity<>(newChurch, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }
